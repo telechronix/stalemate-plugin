@@ -1,18 +1,26 @@
 # Stalemate for Claude
 
-## Start here
+Connect Stalemate with OAuth using the plugin’s **Connectors** tab. If you prefer to use a custom connector alone, add **Stalemate** with `https://stalemate-production.up.railway.app/mcp` in [Claude’s connector settings](https://claude.ai/customize/connectors). Use one connection per account.
 
-In the plugin’s **Connectors** tab choose Stalemate and sign in. Copy this command, paste it into a [new Claude chat](https://claude.ai/new) and press **Send**. If a menu appears, select **Stalemate → setup**.
+Send this in a [new Claude chat](https://claude.ai/new).
 
 ```text
-/stalemate:setup
+Set up Stalemate using the connected Stalemate MCP server.
 ```
 
-Wait for Claude to confirm your account. Choose or skip reminders first. Then choose **Create widget** or **Skip**. Claude loads the bundled design, checks it, then publishes your widget. If the files are unavailable, attach the backup from [Stalemate setup](https://www.stalemate.live/#claude-setup). You can pause reminders in Claude at any time.
+The optional shortcut is `/stalemate:setup`. Wait for the connection check. Choose or skip reminders first, then choose **Create widget** or **Skip**. No card is needed for setup.
 
-[Claude’s personal widgets beta](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios) requires Pro, Max or Ultra, the latest Claude app and iOS 26.4+. After Claude creates yours, open Claude on the phone. Hold the Home Screen, then **Edit → Add Widget → Claude → Widgets (medium) → Add Widget → Choose → Stalemate Today**. Review read access in Claude. No Stalemate download or scheduled task is required.
+If you used 0.4.0 or earlier, update the plugin once to 0.5.0 for the new shortcuts. All six commands load their guides from Stalemate each time. If access fails, reconnect and try again.
 
-Use `/stalemate:check-in` to see deadlines and `/stalemate:weekly-review` for recent outcomes. A reminder never counts as proof. Interactive verification requires access to the evidence source and an eligible model.
+Reminders saved in 0.4.0 can only call `list_commitments`. Ask to update the existing reminder during setup and confirm to use the live check-in guide on each run.
+
+- `/stalemate:check-in` shows deadlines. Reminders never count as proof.
+- `/stalemate:weekly-review` summarizes recent outcomes and charges.
+- `/stalemate:commitments` helps plan and manage a commitment.
+- `/stalemate:verify` requests an interactive verdict using fresh evidence and an eligible model.
+- `/stalemate:widget` creates or updates Stalemate Today in a supported Claude chat.
+
+[Claude’s widget creator](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios) checks the files from Stalemate before publishing. After confirmation, review read access in Claude on your iPhone. Hold the Home Screen, then choose **Edit → Add Widget → Claude → Widgets (medium) → Add Widget → Choose → Stalemate Today**.
 
 **Real charges are possible.** Keep write approvals enabled. Never paste credentials in chat. You can [revoke access](https://stalemate-production.up.railway.app/connect/) without ending your commitments.
 

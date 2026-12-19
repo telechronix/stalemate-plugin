@@ -1,56 +1,63 @@
 # Stalemate for Claude
 
-Find out what’s due, get a reminder before a deadline, or review the week. The plugin connects to [Stalemate](https://www.stalemate.live) with your own account.
+Connect once to check deadlines, set reminders and review your commitments. All six workflows and the iPhone widget files come from the Stalemate MCP server. The Claude plugin adds optional slash commands.
 
-**This beta uses real commitments.** Testing the connection and checking deadlines need no card. Missing a staked deadline or ending a commitment early can charge your card. Keep approval prompts on for writes. Never paste a password, card number or token into chat.
+## Get started without a plugin
 
-## Install and start setup
+1. In [Claude’s connector settings](https://claude.ai/customize/connectors), add a custom connector named **Stalemate** using this address. If Stalemate is already connected, use that connection.
 
-1. [Open the Claude installer](https://claude.ai/customize/plugins/new?marketplace=telechronix%2Fstalemate-plugin&plugin=stalemate) and review the plugin. If the installer doesn’t open, go to [Customize](https://claude.ai/customize) → Plugins → Add → Add marketplace. Enter `telechronix/stalemate-plugin` and add Stalemate.
-2. On the plugin’s **Connectors** tab choose Stalemate. Sign in with your own [Stalemate account](https://www.stalemate.live/account?signup=1) and review permissions. For reminders, prefer read-only access where offered.
-3. **Copy the entire line below.** Open a [new Claude chat](https://claude.ai/new), paste it and press **Send**. If Claude shows a menu, select **Stalemate → setup**.
+   ```text
+   https://stalemate-production.up.railway.app/mcp
+   ```
 
-```text
-/stalemate:setup
-```
+2. Connect with OAuth. Sign in or [create an account](https://www.stalemate.live/account?signup=1) and review the permissions. Prefer read-only access for reminders. If manual OAuth settings are needed, use client ID `claude` and leave the secret empty.
+3. Send this in a [new Claude chat](https://claude.ai/new).
 
-**Wait for Claude to confirm the connection.** Installation alone does not start setup. An empty account is fine. Answer the reminder questions first. Choose a cadence, local time and time zone and confirm the schedule, or skip it. Then choose **Create widget** or **Skip**. No second command is required. Use `/stalemate:check-in` to test a read at any time.
+   ```text
+   Set up Stalemate using the connected Stalemate MCP server.
+   ```
 
-If automatic sign-in is unavailable, add a custom connector in Customize using `https://stalemate-production.up.railway.app/mcp` with OAuth. Choose Claude’s OAuth client (CIMD) or use the registered client ID `claude` with an empty secret for manual setup. A connector by itself supplies tools only. Avoid connecting twice.
+Wait for the connection check. An empty account is fine. Choose a reminder schedule and confirm it, or skip reminders. Then choose **Create widget** or **Skip**. Setup needs no card.
 
-## What each skill does
+**Real charges are possible.** Missing a staked deadline or ending a commitment early can charge your card. Keep write approvals enabled. Never paste passwords, payment details or tokens into chat.
 
-| Skill | Use |
-| --- | --- |
-| `setup` | Test your connection, choose or skip reminders, then create an optional iPhone widget. |
-| `widget` | Ask Claude to create a personal iPhone Home Screen widget from the Stalemate connection. |
-| `check-in` | Read active deadlines and proof requirements. |
-| `weekly-review` | Summarize the last seven days of results and recorded charges. |
-| `commitments` | Plan terms, create a commitment, record a note or end a commitment interactively. |
-| `verify` | Judge fresh evidence when requested. The service checks the submission and requires an eligible model. |
+## Six workflows
 
-[Scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork) require an eligible paid Claude plan. Reminders can arrive late or pause for permissions. They never count as proof. The check-in skill requests only the active list. For stronger limits, restrict write tools in Claude. Keep your own reminder for important deadlines.
+Use plain language with the connector. The shortcuts in the last column are optional.
 
-## iPhone widget through Claude
+| Ask Claude | What happens | Plugin shortcut |
+| --- | --- | --- |
+| Set up Stalemate | Test access, choose reminders, then decide on the iPhone widget. | `/stalemate:setup` |
+| What’s due in Stalemate? | Check active deadlines and required proof. | `/stalemate:check-in` |
+| Review my Stalemate week | Summarize recent results and recorded charges. | `/stalemate:weekly-review` |
+| Help me plan a commitment | Draft terms. Creating, adding a note or ending a commitment requires explicit confirmation. | `/stalemate:commitments` |
+| Verify my commitment | Request a verdict using fresh evidence and an eligible model. Submissions are permanent. | `/stalemate:verify` |
+| Make my Stalemate widget | Check and publish Stalemate Today in a supported Claude chat. | `/stalemate:widget` |
 
-You only need Claude on your iPhone. The [Claude widgets beta](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios) requires Pro, Max or Ultra, the current Claude app and iOS 26.4 or later.
+[Scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork) require a compatible client and plan. They can run late or pause for permissions. A reminder never counts as proof. Keep your own reminder for important deadlines.
 
-1. After the reminder questions, choose **Create widget** or reply yes. The plugin includes the [widget code](plugins/stalemate/skills/widget/assets/widget.js), [metadata](plugins/stalemate/skills/widget/assets/widget.json) and vector artwork. Claude loads this pair, runs its checker and publishes a personal widget. If you skipped this earlier, select **widget** from Stalemate’s skills later.
-2. After Claude confirms creation, open Claude on the iPhone. Hold the Home Screen and choose **Edit → Add Widget → Claude → Widgets (medium) → Add Widget → Choose → Stalemate Today**.
-3. Review the requested access. The widget needs read access to Stalemate only. If that isn't available, stop. Each person generates their own widget. No scheduled task is required.
+### Add the iPhone widget
 
-Today shows the earliest deadlines first, with up to three per page at medium size and host paging for up to 40. The view button switches to Focus and Progress. The small widget shows Today. A previous proof window can hide a newer deadline. Use the website for the full record. Refresh timing depends on iOS and may consume Claude usage. Reopen Claude at least weekly.
+[Claude’s widget creator](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios) requires an eligible plan, the current Claude app and iOS 26.4 or later. Claude loads both files from Stalemate, checks the design and publishes your personal widget. After Claude confirms success, review read access on your iPhone. Hold the Home Screen and choose **Edit → Add Widget → Claude → Widgets (medium) → Add Widget → Choose → Stalemate Today**.
 
-If Claude cannot access the bundled files, attach the Stalemate Today backup from [website setup](https://www.stalemate.live/#claude-setup) to the same chat. It contains both files and the publishing instructions. Each person still approves their own connector.
+The medium widget shows today’s earliest deadlines first. Use the page controls for more items and the view button for Focus and Progress. iOS controls refresh timing. Open Claude at least weekly. For a design update, ask Claude to update the existing widget in its original chat.
 
-### Check a release
+## Optional slash commands
 
-Run `node tools/test_widget.cjs` for offline connector and rendering tests. Run `python tools/package_widget.py` to build the ChatGPT helper and the versioned text attachment. Copy that exact text file into the website’s `public/site/` and update the filename in `WidgetDownload.tsx` for each release. The offline tests cannot replace Claude’s checker or a real iPhone test.
+[Install the Claude plugin](https://claude.ai/customize/plugins/new?marketplace=telechronix%2Fstalemate-plugin&plugin=stalemate) and connect Stalemate once. If needed, add the marketplace `telechronix/stalemate-plugin` in [Claude Plugins](https://claude.ai/customize/plugins). Avoid duplicate connections.
 
-Each tester needs a separate login. Pause the scheduled task in Claude and [revoke access](https://stalemate-production.up.railway.app/connect/) to disconnect. Disconnecting leaves all commitments and deadlines in effect.
+**Upgrading from 0.4.0 or earlier?** Sync your marketplace once to get 0.5.0, or replace an uploaded plugin with the new version. If you prefer the connector alone, you can skip the plugin and use plain language. Future changes to guides and widget files come from the server. Changes to the shortcuts themselves still require a plugin update. Existing published widgets and saved schedules keep their own configuration.
+
+Reminders created with 0.4.0 only allow `list_commitments`. To load the latest check-in guide on every run, ask Stalemate to update your existing reminder during setup and confirm the change. Keep the same schedule to avoid duplicates.
+
+Each person signs in separately. To disconnect, pause scheduled tasks and [revoke access](https://stalemate-production.up.railway.app/connect/). This leaves commitments and deadlines in effect.
+
+## Development and checks
+
+The backend owns the guides and widget files under `Backend/stalemate/api/skills/`. Each shortcut calls the standard read-only MCP tool `get_stalemate_skill` with its exact name. A missing tool, incomplete response or wrong name stops the workflow. No native Skills over MCP extension is required.
+
+- Run `python tools/test_plugin.py` to check all six shortcuts and the companion ZIP offline.
+- The widget rendering tests live alongside the backend. Claude’s checker and a real iPhone are still needed to validate publishing.
+- Run `python tools/package_widget.py` to build the optional ChatGPT handoff helper. Upload `Stalemate-ChatGPT-Widget.zip` in a workspace with plugin upload access. This helper explains the Claude handoff and Safari shortcut. It contains no connector or widget code.
 
 [Privacy](https://www.stalemate.live/privacy-policy) · [Commitment terms](https://www.stalemate.live/penalty-terms) · [Support](https://www.stalemate.live/support)
-
-## ChatGPT widget setup
-
-Run `python tools/package_widget.py` from the repository root and upload `Stalemate-ChatGPT-Widget.zip` under Plugins in a workspace with upload access. During onboarding choose **Set up in Claude**, **Safari shortcut** or **Skip**. The Claude option walks you through Stalemate’s setup skill. The Safari shortcut opens [My commitments](https://www.stalemate.live/commitments). The helper includes no MCP server. ChatGPT plugins currently have no documented way to create a custom iPhone Home Screen widget.
