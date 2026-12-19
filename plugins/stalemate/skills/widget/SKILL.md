@@ -1,18 +1,23 @@
 ---
 name: widget
-description: Create, update or troubleshoot a personal Stalemate Home Screen widget in Claude for iPhone, including Today, Focus and Progress.
+description: Check, publish, update or troubleshoot the bundled Stalemate Today iPhone widget in Claude using the current user's read-only Stalemate connector.
 ---
 
-# Stalemate on iPhone
+# Stalemate Today
 
-No Stalemate app is required. A **Create widget** selection or affirmative reply during Stalemate setup is already a request to create the widget. Continue here with the connected account in the same conversation. Never require the person to repeat the request or run another command.
+## Before creation
 
-- **Claude’s widget creator is available.** Read the [widget brief](references/claude-widget.md) and use the built-in creator now without a design interview. Use the bundled [rook icon](../../.claude-plugin/icon.png) if the creator supports local assets. When updating, edit in the original chat or through Artifacts. Check for a result before retrying after a timeout.
-- **This host lacks widget creation.** Explain briefly. If the person is in Cowork or Code, guide them to a regular Claude chat on the same account and have them select Stalemate’s widget skill from the skills menu. Only offer the [copyable brief](references/claude-widget.md) if the plugin is unavailable there. For edits use the original chat. Never substitute a website or mockup.
-- **Connection issue.** Use the plugin’s Stalemate connector if already connected. Otherwise help the user sign in through Claude’s Connectors with OAuth read access. For manual setup the server is `https://stalemate-production.up.railway.app/mcp`. Avoid duplicates. If a custom connector is unreachable, try naming it **Stalemate**. Respect blocked access. Never request credentials in chat or bypass restrictions.
+- During onboarding, finish the [setup questions](../setup/SKILL.md) and obtain the widget choice first. An explicit widget request or a yes to that offer suffices. A reminder yes does not. For a standalone widget request, skip unrelated setup. Reuse the current chat and connection.
+- Use a regular Claude chat with widget creation available. In Cowork or Code direct the user to regular chat on the same account, then Stalemate’s **widget** skill. Check [eligibility](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios) if blocked. Never substitute a web preview.
+- Confirm one authorized Stalemate connector that offers read access to `list_commitments`. Use the plugin’s **Connectors** tab and OAuth if missing. Resolve an ambiguous display name before building. Never request credentials. Stop on blocked access or if the widget needs write permissions.
 
-## Finish
+## Use the files as shipped
 
-Report only confirmed creation or updates. Only the user can place the widget. Open Claude once on iPhone. Hold the Home Screen, then **Edit → Add Widget → Claude → Widgets (medium) → Add Widget → Choose → Stalemate Today**. Review **Allow** or **Update** in Claude when prompted. Stop if write access is required. Buttons and exact artwork depend on the creator. Widget refreshes can count toward Claude usage limits.
+Give short, visible updates at real transitions. Do not invent percentages, a download, or successful checks. If the host cannot stream messages, report the actual stages in the next response.
 
-[Claude’s widget guide](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios) covers the beta requirements (Pro, Max or Ultra, current Claude app, iOS 26.4+, non-incognito chat). iOS decides refresh timing. Open Claude at least weekly for connector updates.
+1. **Loading Stalemate Today…** Copy [widget.js](assets/widget.js) and [widget.json](assets/widget.json) from this installed skill together into the widget creator’s working folder. The rook and board are inline vector paths in the code. Do not generate a new design, fetch remote code or ask an LLM to interpret commitments. If the files cannot be read, stop. Ask for the Stalemate Today backup attachment from [website setup](https://www.stalemate.live/#claude-setup) or an updated plugin. Use the delimited files from that attachment as the same pair.
+2. **Files loaded. Checking the widget…** Only after both files are present, bind `connector.name` in the working JSON to the exact authorized display name when it differs. Keep the sole tool `list_commitments`, empty hosts and all other permissions unchanged. Run the host’s widget checker and review its previews. Never author `preview.json` yourself. If rejected, report the precise issue and stop instead of silently generating replacement code or broadening access.
+3. **Checks passed. Publishing…** Publish the widget artifact with both checked files and the host-generated preview. For updates use the existing artifact in its original chat. Check for an existing result after a timeout before retrying. If publication fails or needs approval, report that state and stop.
+4. **Stalemate Today is ready.** Say this only after confirmed publication. On iPhone open Claude and review **Allow** or **Update** for read access. Hold the Home Screen, choose **Edit → Add Widget → Claude → Widgets (medium) → Add Widget → Choose → Stalemate Today**. Placement stays with the user.
+
+No Stalemate app or scheduled task is required. iOS controls refresh timing. Open Claude at least weekly. A refresh may count toward usage. If automatic loads are restricted, use the widget’s Load button. A missing deadline never proves completion.
