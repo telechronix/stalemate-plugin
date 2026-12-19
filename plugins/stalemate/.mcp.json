@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "stalemate": {
+      "type": "http",
+      "url": "https://stalemate-production.up.railway.app/mcp"
+    }
+  }
+}
