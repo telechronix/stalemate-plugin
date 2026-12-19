@@ -10,7 +10,7 @@
     {
       "name": "stalemate",
       "source": "./plugins/stalemate",
-      "description": "Check deadlines, set reminders, review evidence and make a personal iPhone widget in Claude on eligible plans."
+      "description": "Check deadlines, set reminders and add an optional iPhone widget. After connecting, paste /stalemate:setup into a new Claude chat and press Send."
     }
   ]
 }

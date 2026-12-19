@@ -1,0 +1,22 @@
+{
+  "name": "Stalemate Today",
+  "prompt": "Show my Stalemate deadlines for today with read-only access, the rook and a button to switch between Today, Focus and Progress.",
+  "look": {
+    "level": 3,
+    "style": "Black and warm white with an inset rook cut from a single vector path.",
+    "idea": "A quiet clock beside an ordered list. Turn the board over to see the split between upcoming and past due.",
+    "hero": "Today's open deadlines, the earliest title or a pair of counts.",
+    "verdict": "Ink and weight distinguish urgency even without color.",
+    "archetype": "Agenda",
+    "palette": "Ink, ivory and stone",
+    "type": "Serif headlines, sans serif titles and tabular times"
+  },
+  "hosts": [],
+  "location": false,
+  "settings": [],
+  "connector": { "name": "Stalemate", "tools": ["list_commitments"] },
+  "updates": [
+    { "kind": "poll", "origin": "inferred", "minutes": 30 },
+    { "kind": "clock", "origin": "inferred", "every": 60 }
+  ]
+}

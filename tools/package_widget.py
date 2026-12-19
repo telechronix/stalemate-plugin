@@ -1,11 +1,23 @@
-"""Package the ChatGPT companion with a private-data-free Claude widget handoff."""
+"""Build the companion and a single offline attachment from the Claude plugin."""
 import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 
+source = Path(__file__).resolve().parents[1] / "plugins" / "stalemate"
+
+
+def attachment():
+    widget = source / "skills/widget"
+    prompt = (widget / "references/claude-widget.md").read_text(encoding="utf-8")
+    sections = ["Stalemate Today", prompt.strip()]
+    for filename in ("widget.json", "widget.js"):
+        data = (widget / "assets" / filename).read_text(encoding="utf-8")
+        sections.append(f"--- {filename} ---\n{data.rstrip()}\n--- end {filename} ---")
+    return ("\n\n".join(sections) + "\n\nEnd of Stalemate Today\n").encode("utf-8")
+
+
 def build(destination):
-    source = Path(__file__).resolve().parents[1] / "plugins" / "stalemate"
     chatgpt = Path(__file__).resolve().parent / "chatgpt"
     manifest = json.loads((source / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
     skill = "skills/widget/SKILL.md"
@@ -33,6 +45,7 @@ def build(destination):
     payload = {
         "plugin.json": json.dumps(helper, ensure_ascii=False, indent=2).encode("utf-8"),
         skill: (chatgpt / skill).read_bytes(),
+        "skills/widget/assets/Stalemate-Today.txt": attachment(),
         "skills/widget/references/claude-widget.md": (source / "skills/widget/references/claude-widget.md").read_bytes(),
         logo[2:]: (source / ".claude-plugin/icon.png").read_bytes(),
     }
@@ -47,3 +60,5 @@ def build(destination):
 
 if __name__ == "__main__":
     build("Stalemate-ChatGPT-Widget.zip")
+    version = json.loads((source / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]
+    Path(f"Stalemate-Today-{version}.txt").write_bytes(attachment())
