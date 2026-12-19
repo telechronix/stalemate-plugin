@@ -18,6 +18,7 @@ If automatic sign-in is unavailable, add a custom connector in Customize using `
 | Skill | Use |
 | --- | --- |
 | `setup` | Test your connection, opt into reminders or change their timing. |
+| `widget` | Get help adding the premade iPhone widget. Requires a compatible Stalemate app build. |
 | `check-in` | Read active deadlines and proof requirements. |
 | `weekly-review` | Summarize the last seven days of results and recorded charges. |
 | `commitments` | Plan terms, create a commitment, record a note or end a commitment interactively. |
@@ -25,6 +26,12 @@ If automatic sign-in is unavailable, add a custom connector in Customize using `
 
 [Scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork) require an eligible paid Claude plan. Reminders can arrive late or pause for permissions. They never count as proof. The check-in skill requests only the active list. For stronger limits, restrict write tools in Claude. Keep your own reminder for important deadlines.
 
+For the iPhone Home Screen, run `/stalemate:widget` or ask “Help me add my Stalemate widget.” Open the widget-enabled Stalemate app once and sign in to the same account. On the Home Screen, hold an empty spot and choose **Edit → Add Widget → Stalemate**. The medium widget opens on Today. Its button switches between Today, Focus and Progress. The iOS app supplies the data independently of the plugin. You can skip reminders and the chat connector for this step.
+
 Each tester needs a separate login. Pause the scheduled task in Claude and [revoke access](https://stalemate-production.up.railway.app/connect/) to disconnect. Disconnecting leaves all commitments and deadlines in effect.
 
 [Privacy](https://www.stalemate.live/privacy-policy) · [Commitment terms](https://www.stalemate.live/penalty-terms) · [Support](https://www.stalemate.live/support)
+
+## ChatGPT widget setup
+
+Run `python tools/package_widget.py` from the repository root to build a ChatGPT workspace plugin with the same widget skill and rook icon. Upload `Stalemate-ChatGPT-Widget.zip` under Plugins in a workspace with upload access. Ask “Help me add my Stalemate iPhone widget.” This helper runs without an MCP connection and only covers widget setup. A compatible iOS build is required on the phone.
