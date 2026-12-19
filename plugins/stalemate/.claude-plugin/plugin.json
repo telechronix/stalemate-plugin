@@ -1,9 +1,9 @@
 {
   "name": "stalemate",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "privacyPolicyUrl": "https://www.stalemate.live/privacy-policy",
   "icon": "./.claude-plugin/icon.png",
-  "description": "Connect Stalemate, check deadlines, set reminders, verify progress and get help adding the Stalemate iPhone widget.",
+  "description": "Connect Stalemate, check deadlines, verify progress, set reminders and make a personal iPhone widget with Claude on eligible plans.",
   "author": {
     "name": "Stalemate"
   },

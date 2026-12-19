@@ -10,7 +10,7 @@
     {
       "name": "stalemate",
       "source": "./plugins/stalemate",
-      "description": "Check deadlines, set reminders, review evidence and get help adding the Stalemate iPhone widget."
+      "description": "Check deadlines, set reminders, review evidence and make a personal iPhone widget in Claude on eligible plans."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Stalemate for Claude
 
-Run `/stalemate:widget` to add the premade iPhone widget. You need a Stalemate app build that includes the widget and supports your sign-in method. Open the app once, then use **Edit → Add Widget → Stalemate** on the Home Screen. The widget reads from the iPhone app, even if Claude is disconnected.
+Connect Stalemate once, then ask “Make my Stalemate iPhone widget” in a regular Claude chat or choose the widget skill. [Claude’s personal widgets beta](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios) requires Pro, Max or Ultra, the latest Claude app and iOS 26.4+. After Claude creates yours, open Claude on the phone. Hold the Home Screen, then **Edit → Add Widget → Claude → Widgets (medium) → Add Widget → Choose → Stalemate Today**. Review read access in Claude. No Stalemate download or scheduled task is required.
 
 Connect your Stalemate account in the plugin’s Connectors tab and run `/stalemate:setup`. Check that your active commitments match your own account. Opt into a daily or weekly reminder if your plan supports scheduled tasks. You can pause reminders in Claude at any time.
 

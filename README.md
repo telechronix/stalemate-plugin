@@ -18,7 +18,7 @@ If automatic sign-in is unavailable, add a custom connector in Customize using `
 | Skill | Use |
 | --- | --- |
 | `setup` | Test your connection, opt into reminders or change their timing. |
-| `widget` | Get help adding the premade iPhone widget. Requires a compatible Stalemate app build. |
+| `widget` | Ask Claude to create a personal iPhone Home Screen widget from the Stalemate connection. |
 | `check-in` | Read active deadlines and proof requirements. |
 | `weekly-review` | Summarize the last seven days of results and recorded charges. |
 | `commitments` | Plan terms, create a commitment, record a note or end a commitment interactively. |
@@ -26,7 +26,15 @@ If automatic sign-in is unavailable, add a custom connector in Customize using `
 
 [Scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork) require an eligible paid Claude plan. Reminders can arrive late or pause for permissions. They never count as proof. The check-in skill requests only the active list. For stronger limits, restrict write tools in Claude. Keep your own reminder for important deadlines.
 
-For the iPhone Home Screen, run `/stalemate:widget` or ask “Help me add my Stalemate widget.” Open the widget-enabled Stalemate app once and sign in to the same account. On the Home Screen, hold an empty spot and choose **Edit → Add Widget → Stalemate**. The medium widget opens on Today. Its button switches between Today, Focus and Progress. The iOS app supplies the data independently of the plugin. You can skip reminders and the chat connector for this step.
+## iPhone widget through Claude
+
+You only need Claude on your iPhone. The [Claude widgets beta](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios) requires Pro, Max or Ultra, the current Claude app and iOS 26.4 or later.
+
+1. Connect your own Stalemate account. In a regular Claude chat select the widget skill or ask “Make my Stalemate iPhone widget.” If your chat lacks the skill, paste the [widget prompt](plugins/stalemate/skills/widget/references/claude-widget.md) into a widget-capable Claude chat.
+2. After Claude confirms creation, open Claude on the iPhone. Hold the Home Screen and choose **Edit → Add Widget → Claude → Widgets (medium) → Add Widget → Choose → Stalemate Today**.
+3. Review the requested access. The widget needs read access to Stalemate only. If that isn't available, stop. Each person generates their own widget. No scheduled task is required.
+
+Today shows up to three reported deadlines. Where Claude supports a local view button, Focus shows the earliest and Progress separates upcoming and past-due deadlines. A previous proof window can hide a newer deadline. Use the website for the full record. Refresh timing depends on iOS and may consume Claude usage. Reopen Claude at least weekly.
 
 Each tester needs a separate login. Pause the scheduled task in Claude and [revoke access](https://stalemate-production.up.railway.app/connect/) to disconnect. Disconnecting leaves all commitments and deadlines in effect.
 
@@ -34,4 +42,4 @@ Each tester needs a separate login. Pause the scheduled task in Claude and [revo
 
 ## ChatGPT widget setup
 
-Run `python tools/package_widget.py` from the repository root to build a ChatGPT workspace plugin with the same widget skill and rook icon. Upload `Stalemate-ChatGPT-Widget.zip` under Plugins in a workspace with upload access. Ask “Help me add my Stalemate iPhone widget.” This helper runs without an MCP connection and only covers widget setup. A compatible iOS build is required on the phone.
+Run `python tools/package_widget.py` from the repository root and upload `Stalemate-ChatGPT-Widget.zip` under Plugins in a workspace with upload access. Ask “What are my iPhone Home Screen options?” The helper provides a Claude prompt or a Safari shortcut to [My commitments](https://www.stalemate.live/commitments). It includes no MCP server. ChatGPT plugins currently have no documented way to create a custom iPhone Home Screen widget.

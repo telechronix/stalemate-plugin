@@ -1,4 +1,4 @@
-"""Export the shared iPhone setup skill for workspaces with ChatGPT plugin uploads."""
+"""Package the ChatGPT companion with a private-data-free Claude widget handoff."""
 import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -6,6 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 def build(destination):
     source = Path(__file__).resolve().parents[1] / "plugins" / "stalemate"
+    chatgpt = Path(__file__).resolve().parent / "chatgpt"
     manifest = json.loads((source / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
     skill = "skills/widget/SKILL.md"
     logo = "./assets/stalemate.png"
@@ -15,13 +16,13 @@ def build(destination):
         "version": manifest["version"],
         "author": manifest["author"],
         "homepage": manifest["homepage"],
-        "description": "Set up the premade iPhone Home Screen widget included in compatible Stalemate builds.",
+        "description": "Get a Claude widget prompt or a Home Screen shortcut for Stalemate. No separate Stalemate app required.",
         "extensions": {
             "com.openai": {
                 "onboardingSkill": "./" + skill,
                 "interface": {
                     "displayName": "Stalemate Widget",
-                    "shortDescription": "Add the Stalemate iPhone widget",
+                    "shortDescription": "Explore iPhone Home Screen options",
                     "defaultPrompt": ["Help me add my Stalemate iPhone widget."],
                     "composerIcon": logo,
                     "logo": logo,
@@ -31,7 +32,8 @@ def build(destination):
     }
     payload = {
         "plugin.json": json.dumps(helper, ensure_ascii=False, indent=2).encode("utf-8"),
-        skill: (source / skill).read_bytes(),
+        skill: (chatgpt / skill).read_bytes(),
+        "skills/widget/references/claude-widget.md": (source / "skills/widget/references/claude-widget.md").read_bytes(),
         logo[2:]: (source / ".claude-plugin/icon.png").read_bytes(),
     }
     with ZipFile(destination, "w", compression=ZIP_DEFLATED) as archive:
