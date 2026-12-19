@@ -1,0 +1,13 @@
+{
+  "name": "stalemate-plugins",
+  "owner": {
+    "name": "Stalemate"
+  },
+  "plugins": [
+    {
+      "name": "stalemate",
+      "source": "./plugins/stalemate",
+      "description": "Set up recurring reminders, check deadlines, and review evidence for your Stalemate commitments."
+    }
+  ]
+}
