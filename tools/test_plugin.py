@@ -28,6 +28,7 @@ class PluginTests(unittest.TestCase):
             readme = (directory / "README.md").read_text(encoding="utf-8")
             self.assertIn(manifest["version"], readme)
             self.assertIn(URL, readme)
+            self.assertIn(f"`{next(iter(servers))}`", readme)
             self.assertIn("Set up Stalemate using the connected Stalemate MCP server.", readme)
 
     def test_each_command_requests_its_own_live_workflow(self):

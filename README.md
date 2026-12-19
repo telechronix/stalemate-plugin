@@ -4,7 +4,7 @@ Connect once to check deadlines, set reminders and review your commitments. All 
 
 ## Get started without a plugin
 
-1. In [Claude’s connector settings](https://claude.ai/customize/connectors), add a custom connector named **Stalemate** using this address. If Stalemate is already connected, use that connection.
+1. In [Claude’s connector settings](https://claude.ai/customize/connectors), add a custom connector named `stalemate` using this address. If you already have a connection, keep it. The widget must use its exact display name, including capitalization.
 
    ```text
    https://stalemate-production.up.railway.app/mcp

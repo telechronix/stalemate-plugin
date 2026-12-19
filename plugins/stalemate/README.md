@@ -1,6 +1,6 @@
 # Stalemate for Claude
 
-Connect Stalemate with OAuth using the plugin’s **Connectors** tab. If you prefer to use a custom connector alone, add **Stalemate** with `https://stalemate-production.up.railway.app/mcp` in [Claude’s connector settings](https://claude.ai/customize/connectors). Use one connection per account.
+Connect Stalemate with OAuth using the plugin’s **Connectors** tab. If you prefer to use a custom connector alone, add `stalemate` with `https://stalemate-production.up.railway.app/mcp` in [Claude’s connector settings](https://claude.ai/customize/connectors). Keep any existing connection. The widget must use its exact display name, including capitalization.
 
 Send this in a [new Claude chat](https://claude.ai/new).
 
