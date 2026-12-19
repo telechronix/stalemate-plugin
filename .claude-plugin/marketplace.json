@@ -1,5 +1,8 @@
 {
   "name": "stalemate-plugins",
+  "metadata": {
+    "description": "Personal commitment reminders and progress reviews for Stalemate."
+  },
   "owner": {
     "name": "Stalemate"
   },

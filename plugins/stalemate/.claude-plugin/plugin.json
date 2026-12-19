@@ -1,6 +1,8 @@
 {
   "name": "stalemate",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "privacyPolicyUrl": "https://www.stalemate.live/privacy-policy",
+  "icon": "./.claude-plugin/icon.png",
   "description": "Connect Stalemate, set a check-in schedule, see what’s due, and verify progress against your rules.",
   "author": {
     "name": "Stalemate"
