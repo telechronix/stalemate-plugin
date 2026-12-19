@@ -5,10 +5,10 @@ description: Create, update or troubleshoot a personal Stalemate Home Screen wid
 
 # Stalemate on iPhone
 
-No Stalemate app is required. Each person creates their own widget with their own account.
+No Stalemate app is required. A **Create widget** selection or affirmative reply during Stalemate setup is already a request to create the widget. Continue here with the connected account in the same conversation. Never require the person to repeat the request or run another command.
 
 - **Claude’s widget creator is available.** Read the [widget brief](references/claude-widget.md) and use the built-in creator now without a design interview. Use the bundled [rook icon](../../.claude-plugin/icon.png) if the creator supports local assets. When updating, edit in the original chat or through Artifacts. Check for a result before retrying after a timeout.
-- **This host lacks widget creation.** Explain briefly and return the [widget brief](references/claude-widget.md) as one paste-ready prompt for a regular Claude chat. For edits use the original chat. Never substitute a website or mockup.
+- **This host lacks widget creation.** Explain briefly. If the person is in Cowork or Code, guide them to a regular Claude chat on the same account and have them select Stalemate’s widget skill from the skills menu. Only offer the [copyable brief](references/claude-widget.md) if the plugin is unavailable there. For edits use the original chat. Never substitute a website or mockup.
 - **Connection issue.** Use the plugin’s Stalemate connector if already connected. Otherwise help the user sign in through Claude’s Connectors with OAuth read access. For manual setup the server is `https://stalemate-production.up.railway.app/mcp`. Avoid duplicates. If a custom connector is unreachable, try naming it **Stalemate**. Respect blocked access. Never request credentials in chat or bypass restrictions.
 
 ## Finish

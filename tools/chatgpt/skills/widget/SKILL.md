@@ -7,9 +7,13 @@ description: Help with a Stalemate iPhone Home Screen widget without installing 
 
 ChatGPT's plugin UI appears in chat. It cannot publish a custom Stalemate widget in the iPhone widget gallery. State that limit up front. Never claim to install a widget, create a Home Screen tile, or keep a chat reply synced in the background.
 
-## Pick the path the person asked for
+## Offer Home Screen setup
 
-- **Live iPhone widget** — If Claude is acceptable, provide the [ready-to-paste prompt](references/claude-widget.md) verbatim in one copyable block. It contains no personal information. The user runs it in a regular Claude chat with their own Stalemate connection. Never send the prompt, conversation, credentials or account data to another service on their behalf. Claude's beta needs Pro, Max or Ultra, the latest Claude app and iOS 26.4 or later. If they already have the Stalemate Claude plugin, they can simply ask Claude “Make my Stalemate iPhone widget.” After Claude confirms creation, open Claude on the phone and follow **Edit → Add Widget → Claude → Widgets (medium) → Add Widget → Choose → Stalemate Today**. Review access inside Claude. [Claude widget guide](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios)
+During onboarding, offer **Set up in Claude**, **Safari shortcut** or **Skip** as selectable choices when supported. Otherwise ask which they prefer in one short question. Use an existing choice immediately, including one made in the setup skill. Never ask the person to type a command. If they skip, finish this step without asking again.
+
+- **Set up in Claude** — In a regular Claude chat with the Stalemate plugin, select **Stalemate → setup** from the skills menu. Choose **Create widget** or reply yes. If setup is already complete, select Stalemate’s **widget** skill directly. Only if the plugin is unavailable, offer the [generic prompt](references/claude-widget.md) in one copyable block to use with their own Stalemate connection. Never send the prompt, conversation, credentials or account data to another service on their behalf.
+
+  Claude's beta needs Pro, Max or Ultra, the latest Claude app and iOS 26.4 or later. After Claude confirms creation, open Claude on the phone and follow **Edit → Add Widget → Claude → Widgets (medium) → Add Widget → Choose → Stalemate Today**. Review access inside Claude. [Claude widget guide](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios)
 - **ChatGPT only or no other assistant** — Give the [My commitments](https://www.stalemate.live/commitments) link. In Safari, sign in on Stalemate if needed, open My commitments, then select **Share → Add to Home Screen → Add**. This creates a shortcut. Its icon cannot show live deadlines. Skip the Claude handoff if the person wants ChatGPT only.
 - **Already have a widget** — For a Claude widget, direct them to its original Claude chat or its widget in Artifacts. Only Claude can modify it there. Do not create duplicates.
 

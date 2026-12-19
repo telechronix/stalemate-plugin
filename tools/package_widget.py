@@ -16,14 +16,14 @@ def build(destination):
         "version": manifest["version"],
         "author": manifest["author"],
         "homepage": manifest["homepage"],
-        "description": "Get a Claude widget prompt or a Home Screen shortcut for Stalemate. No separate Stalemate app required.",
+        "description": "Set up a Stalemate iPhone widget through Claude or add a Safari shortcut. No separate Stalemate app required.",
         "extensions": {
             "com.openai": {
                 "onboardingSkill": "./" + skill,
                 "interface": {
                     "displayName": "Stalemate Widget",
                     "shortDescription": "Explore iPhone Home Screen options",
-                    "defaultPrompt": ["Help me add my Stalemate iPhone widget."],
+                    "defaultPrompt": ["Show iPhone setup options"],
                     "composerIcon": logo,
                     "logo": logo,
                 },
