@@ -1,6 +1,8 @@
 # Stalemate for Claude
 
-Connect your Stalemate account in the plugin’s Connectors tab and run `/stalemate:setup`. Check that your active commitments match your own account. Opt into a daily or weekly reminder if your plan supports scheduled tasks. You can pause reminders in Claude at any time.
+Connect your account in the plugin’s **Connectors** tab. In a regular Claude chat, select Stalemate’s **setup** skill from the skills menu. Check that your active commitments match your account. Choose **Create widget** or say yes when asked. Choose **Skip** to continue without one. Reminders are optional and you can pause them in Claude at any time.
+
+[Claude’s personal widgets beta](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios) requires Pro, Max or Ultra, the latest Claude app and iOS 26.4+. After Claude creates yours, open Claude on the phone. Hold the Home Screen, then **Edit → Add Widget → Claude → Widgets (medium) → Add Widget → Choose → Stalemate Today**. Review read access in Claude. No Stalemate download or scheduled task is required.
 
 Use `/stalemate:check-in` to see deadlines and `/stalemate:weekly-review` for recent outcomes. A reminder never counts as proof. Interactive verification requires access to the evidence source and an eligible model.
 
