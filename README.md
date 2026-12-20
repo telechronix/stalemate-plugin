@@ -4,7 +4,7 @@ Connect once to check deadlines, set reminders and review your commitments. All 
 
 ## Get started without a plugin
 
-1. In [Claude’s connector settings](https://claude.ai/customize/connectors), add a custom connector named `stalemate` using this address. If you already have a connection, keep it. The widget must use its exact display name, including capitalization.
+1. Keep your existing Stalemate connection if you have one. Otherwise, add a custom connector named `stalemate` in [Claude’s connector settings](https://claude.ai/customize/connectors) using this address.
 
    ```text
    https://stalemate-production.up.railway.app/mcp
@@ -17,7 +17,7 @@ Connect once to check deadlines, set reminders and review your commitments. All 
    Set up Stalemate using the connected Stalemate MCP server.
    ```
 
-Wait for the connection check. An empty account is fine. Choose a reminder schedule and confirm it, or skip reminders. Then choose **Create widget** or **Skip**. Setup needs no card.
+An empty account is fine. Once Claude checks the connection, confirm a reminder schedule or skip reminders. Claude then explains the optional widget’s private link. Choose **Create widget** to continue in the same chat or **Skip** to finish. Setup needs no card.
 
 **Real charges are possible.** Missing a staked deadline or ending a commitment early can charge your card. Keep write approvals enabled. Never paste passwords, payment details or tokens into chat.
 
@@ -38,9 +38,11 @@ Use plain language with the connector. The shortcuts in the last column are opti
 
 ### Add the iPhone widget
 
-[Claude’s widget creator](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios) requires an eligible plan, the current Claude app and iOS 26.4 or later. Claude loads both files from Stalemate, checks the design and publishes your personal widget. After Claude confirms success, review read access on your iPhone. Hold the Home Screen and choose **Edit → Add Widget → Claude → Widgets (medium) → Add Widget → Choose → Stalemate Today**.
+**Keep the widget and chat private.** Anyone with the widget’s read-only link can see open commitment titles, dates, deadlines and daily totals without signing in. The link stays active after you disconnect OAuth. You can use reminders without sharing a link with the widget.
 
-The medium widget shows today’s earliest deadlines first. Use the page controls for more items and the view button for Focus and Progress. iOS controls refresh timing. Open Claude at least weekly. For a design update, ask Claude to update the existing widget in its original chat.
+[Claude’s widget creator](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios) requires an eligible plan, the current Claude app and iOS 26.4 or later. After you opt in, Claude loads the two widget files, checks them and publishes your personal widget. Once Claude confirms publication, open the chat on your iPhone and approve access if prompted. Hold the Home Screen and choose **Edit → Add Widget → Claude → Widgets → Add Widget → Choose → Stalemate Today**.
+
+The widget loads the five most urgent open commitments first. Use the arrows to page through them and **More** (… on small) to load the next five. On medium and larger widgets, the stack button switches between Today, Focus and Progress. Refresh returns to the first five. iOS controls refresh timing. Open Claude at least weekly. For a design update, ask Claude to update the existing widget in its original chat.
 
 ## Optional slash commands
 
@@ -50,7 +52,7 @@ The medium widget shows today’s earliest deadlines first. Use the page control
 
 Reminders created with 0.4.0 only allow `list_commitments`. To load the latest check-in guide on every run, ask Stalemate to update your existing reminder during setup and confirm the change. Keep the same schedule to avoid duplicates.
 
-Each person signs in separately. To disconnect, pause scheduled tasks and [revoke access](https://stalemate-production.up.railway.app/connect/). This leaves commitments and deadlines in effect.
+Each person signs in separately. To disconnect, pause scheduled tasks and [revoke OAuth access](https://stalemate-production.up.railway.app/connect/). Commitments, deadlines and existing widget links stay active.
 
 ## Development and checks
 

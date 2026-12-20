@@ -30,6 +30,11 @@ class PluginTests(unittest.TestCase):
             self.assertIn(URL, readme)
             self.assertIn(f"`{next(iter(servers))}`", readme)
             self.assertIn("Set up Stalemate using the connected Stalemate MCP server.", readme)
+            for name in NAMES:
+                self.assertIn(f"`/stalemate:{name}`", readme)
+            self.assertNotIn("exact display name", readme)
+            self.assertIn("without signing in", readme)
+            self.assertIn("after you disconnect OAuth", readme)
 
     def test_each_command_requests_its_own_live_workflow(self):
         folder = PLUGIN / "skills"
@@ -45,6 +50,23 @@ class PluginTests(unittest.TestCase):
                 self.assertIn("Never use a cached guide", text)
                 self.assertNotRegex(text, r"https?://|assets/|references/|\.\./|/stalemate:")
 
+    def test_setup_and_widget_defer_to_the_private_widget_guide(self):
+        def shortcut(name):
+            return (PLUGIN / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+
+        setup, widget = shortcut("setup"), shortcut("widget")
+        self.assertIn("separate consent", setup)
+        self.assertIn("without another command", setup)
+        for text in (setup, widget):
+            self.assertIn("after OAuth disconnects", text)
+        # Setup still uses list_commitments to check access. The widget uses a private feed.
+        self.assertNotRegex(widget, r"connector\.name|list_commitments|Never .*add hosts")
+        for filename in ("widget.js", "widget.json"):
+            self.assertIn(filename, widget)
+        self.assertIn("before requesting a link", widget)
+        self.assertIn("Never request a link for previews or tests", widget)
+        self.assertNotIn("const FEED", widget)
+
     def test_helper_zip_has_no_offline_guide_or_widget_payload(self):
         output = BytesIO()
         build(output)
@@ -56,7 +78,8 @@ class PluginTests(unittest.TestCase):
             self.assertCountEqual(archive.namelist(), ["plugin.json", skill, icon])
             prompt = archive.read(skill).decode("utf-8")
             self.assertIn(URL, prompt)
-            self.assertNotRegex(prompt, r"assets/|references/|/stalemate:")
+            self.assertIn("Never request a widget link in ChatGPT", prompt)
+            self.assertNotRegex(prompt, r"assets/|references/|/stalemate:|get_widget_link|/widget/[A-Za-z0-9_-]{43}/")
 
 
 if __name__ == "__main__":
