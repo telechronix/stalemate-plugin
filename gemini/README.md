@@ -5,7 +5,7 @@ See what’s due next and review the last seven days. The skill works in the con
 ## Try the sample now
 
 1. Download `Stalemate-Gemini.zip` from the pilot or build it below. Keep it zipped.
-2. On [Gemini](https://gemini.google.com/), open **Skills → Create → Upload**. Select the ZIP, review the instructions and finish adding the skill.
+2. On [Gemini](https://gemini.google.com/), open **Customize → Skills → Create → Upload**. If Customize is hidden, open **More** in the sidebar. Select the ZIP, review the instructions and finish adding the skill.
 3. Ask **Show a Stalemate sample**. You should see fictional applications and piano practice with an explicit sample label. No sign-in to Stalemate is needed.
 
 Google supports [skill ZIP uploads](https://support.google.com/gemini/answer/17094296?hl=en) for signed-in adults. The file contains the instructions and Stalemate’s rook. It contains no credentials or executable scripts.
