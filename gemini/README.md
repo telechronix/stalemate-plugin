@@ -1,8 +1,22 @@
 # Stalemate for Gemini
 
-See what’s due next and review the last seven days. The skill works in the consumer Gemini app. The separate Connected App provides read-only access to your Stalemate account.
+See what’s due next and review the last seven days in Gemini. **No download, skill upload or developer mode is required for a check-in.**
 
-## Try the sample now
+## Connect Stalemate
+
+This pilot requires the Gemini backend deployment. Use the setup link provided by the pilot owner. The planned production setup page is `https://stalemate-production.up.railway.app/gemini/`. Don’t use it until that deployment is confirmed.
+
+1. On a computer, open the setup link and select **Copy link & open Gemini**. The same button is on Stalemate’s Assistant access page.
+2. In Gemini, paste under **Custom apps**, choose **Next**, then sign in to Stalemate and approve read access. If asked for a name, use **Stalemate**.
+3. Type **@**, select **Stalemate** and ask **What’s due today?** Try **Show the next five** or **How did my last seven days go?** You can now use the connection on mobile too.
+
+If you’re invited to the [Google Connected Console preview](https://developers.google.com/connected-apps/gpc/perform-the-steps), go directly to step 3 with the invited account. Sign in when prompted.
+
+If copying is blocked, use **Copy the link manually** on the setup page, then open [Gemini settings](https://gemini.google.com/apps). Google currently limits [custom apps](https://support.google.com/gemini/answer/17209137?hl=en) to people in the US aged 18+ using English, a personal Google account and History.
+
+Gemini can see open titles, deadlines, proof types and counts, plus seven days of aggregate outcomes. It cannot create or end commitments, submit proof, handle money or install a widget. Approve only a connection you started. Stop if prompted for write access, secrets or a private link. Revoke access from Stalemate’s Assistant access page or unlink the app in Gemini.
+
+## Optional sample without an account connection
 
 1. Download `Stalemate-Gemini.zip` from the pilot or build it below. Keep it zipped.
 2. On [Gemini](https://gemini.google.com/), open **Customize → Skills → Create → Upload**. If Customize is hidden, open **More** in the sidebar. Select the ZIP, review the instructions and finish adding the skill.
@@ -10,19 +24,7 @@ See what’s due next and review the last seven days. The skill works in the con
 
 Google supports [skill ZIP uploads](https://support.google.com/gemini/answer/17094296?hl=en) for signed-in adults. The file contains the instructions and Stalemate’s rook. It contains no credentials or executable scripts.
 
-## Connect your account after the pilot server is available
-
-Use the address provided by the pilot owner for testing. The planned production address below requires a separate backend deployment. It is not an install link.
-
-```text
-https://stalemate-production.up.railway.app/gemini/mcp
-```
-
-1. On the Gemini website, open **Settings → Connected Apps → Custom apps**. Add the Gemini address. If Connected Apps is inside Personal Intelligence, open it there. A custom app currently requires a personal US account, age 18+, English and History enabled. See [Google’s setup guide](https://support.google.com/gemini/answer/17209137?hl=en).
-2. Sign in on Stalemate and check the callback and permissions. Approve only a connection you started. Stop if prompted for write access, secrets or a private link.
-3. On web or mobile, type `@`, select **Stalemate** and ask **What’s due in Chicago?** Try **Show the next five** or **How did my last seven days go?** You can get the answer in chat even when the host omits the inline card.
-
-Gemini can see open titles, deadlines, proof types and counts, plus seven days of aggregate outcomes. It cannot create or bail on commitments, submit proof, handle money or install a widget. The optional reminder wording does not schedule anything. Revoke access from Stalemate’s Assistant access page or unlink the custom app in Gemini. Removing the skill alone leaves the connection in place.
+The optional reminder wording does not schedule anything. Removing a skill leaves any separate app connection in place.
 
 ## Build and check
 
