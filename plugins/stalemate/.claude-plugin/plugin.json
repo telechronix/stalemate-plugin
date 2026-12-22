@@ -1,9 +1,9 @@
 {
   "name": "stalemate",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "privacyPolicyUrl": "https://www.stalemate.live/privacy-policy",
   "icon": "./.claude-plugin/icon.png",
-  "description": "Connect Stalemate, then paste /stalemate:setup into a new Claude chat and press Send. Check deadlines, choose reminders and add an optional iPhone widget.",
+  "description": "Optional shortcuts for six live Stalemate workflows. Connect your account, then ask Claude to set up Stalemate or use /stalemate:setup.",
   "author": {
     "name": "Stalemate"
   },

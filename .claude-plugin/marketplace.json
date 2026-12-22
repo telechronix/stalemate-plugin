@@ -1,7 +1,7 @@
 {
   "name": "stalemate-plugins",
   "metadata": {
-    "description": "Personal commitment reminders and progress reviews for Stalemate."
+    "description": "Optional Claude commands for Stalemate’s live MCP workflows."
   },
   "owner": {
     "name": "Stalemate"
@@ -10,7 +10,7 @@
     {
       "name": "stalemate",
       "source": "./plugins/stalemate",
-      "description": "Check deadlines, set reminders and add an optional iPhone widget. After connecting, paste /stalemate:setup into a new Claude chat and press Send."
+      "description": "Connect Stalemate and run /stalemate:setup. All six commands load their latest guides from the connected account’s MCP server."
     }
   ]
 }
